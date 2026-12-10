@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULL ROUTE — onepager</title>
+<meta name="description" content="NULL ROUTE — киберпанк-декбилдер роглайт: собери эксплойт из карт, но каждая строка поднимает Тревогу.">
+<meta property="og:title" content="NULL ROUTE">
+<meta property="og:description" content="Ты пишешь эксплойт из карт, а каждая строка шумит.">
+<meta property="og:image" content="https://zenovinav.github.io/null-route-page/img/script.webp">
+<style>
+@font-face { font-family: "Tektur"; src: url("fonts/Tektur.ttf"); font-display: swap; }
+@font-face { font-family: "JBM"; src: url("fonts/JetBrainsMono.ttf"); font-display: swap; }
+:root {
+  --bg: #05050a; --panel: #0a0d14; --line: #1c2a36;
+  --green: #00ff9c; --mag: #ff2e87; --cyan: #33d9ff;
+  --text: #d9e5eb; --dim: #8c99a6; --warn: #ffcc33; --hunt: #ff8a3d; --danger: #ff4040;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; color: var(--text);
+  font: 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    linear-gradient(rgba(51,217,255,.04) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgba(51,217,255,.04) 1px, transparent 1px) 0 0 / 28px 100%,
+    radial-gradient(ellipse at 50% -10%, rgba(255,46,135,.12), transparent 60%),
+    var(--bg);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 48px; }
+a { color: var(--cyan); }
+b, strong { color: #fff; }
+.mono { font-family: "JBM", ui-monospace, monospace; }
+
+/* header */
+.kicker { font: 13px "JBM", monospace; letter-spacing: 3px; color: var(--mag); }
+h1 { font-family: "Tektur", sans-serif; font-size: clamp(40px, 6vw, 72px); white-space: nowrap; line-height: 1; margin: 6px 0 10px;
+  color: var(--green); letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(0,255,156,.45), 4px 0 0 rgba(255,46,135,.5); }
+.pitch { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.35; margin: 0 0 18px;
+  border-left: 3px solid var(--mag); padding: 6px 0 6px 16px;
+  background: linear-gradient(90deg, rgba(255,46,135,.12), transparent 70%); }
+.pitch b { color: var(--green); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 8px; }
+.btn { font: 600 16px "JBM", monospace; text-decoration: none; color: var(--bg); background: var(--green);
+  padding: 10px 18px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  box-shadow: 0 0 16px rgba(0,255,156,.35); }
+.btn.ghost { background: transparent; color: var(--green); border: 1px solid rgba(0,255,156,.5); box-shadow: none; clip-path: none; }
+.facts { font: 13px "JBM", monospace; color: var(--dim); }
+.facts span { white-space: nowrap; }
+.facts span + span::before { content: "· "; color: var(--mag); }
+
+/* layout */
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; }
+.hero > *, .grid > *, .ex > *, .shots2 > * { min-width: 0; }
+.shot { margin: 0; border: 1px solid rgba(51,217,255,.45); background: #000; box-shadow: 0 0 24px rgba(51,217,255,.18); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { font: 12px/1.4 "JBM", monospace; color: var(--dim); padding: 6px 10px; border-top: 1px solid var(--line); }
+h2 { font-family: "Tektur", sans-serif; font-size: 22px; font-weight: 400; color: var(--cyan); margin: 0 0 10px;
+  letter-spacing: .5px; text-shadow: 0 0 8px rgba(51,217,255,.35); }
+h2::before { content: "// "; color: var(--mag); }
+p { margin: 0 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+.card { background: rgba(10,13,20,.88); border: 1px solid var(--line); border-left: 3px solid var(--cyan); padding: 18px 20px; }
+.card.g { border-left-color: var(--green); } .card.m { border-left-color: var(--mag); } .card.w { border-left-color: var(--warn); }
+.card.wide { grid-column: 1 / -1; }
+ul, ol { margin: 0; padding-left: 20px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--green); }
+
+/* turn flow */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 14px; counter-reset: st; }
+.flow div { border: 1px solid var(--line); background: rgba(255,255,255,.02); padding: 10px 12px; font-size: 14px; position: relative; }
+.flow div::before { counter-increment: st; content: "0" counter(st); font: 600 12px "JBM", monospace; color: var(--bg);
+  background: var(--green); padding: 1px 6px; margin-right: 8px; }
+.flow div b { font-family: "JBM", monospace; }
+.flow div:not(:last-child)::after { content: "▸"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+  color: var(--mag); font-size: 14px; }
+
+/* script example */
+.ex { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
+.script { font: 14px "JBM", monospace; }
+.line { display: grid; grid-template-columns: 26px 110px 1fr; gap: 8px; padding: 6px 10px; margin-bottom: 4px;
+  border-left: 2px solid var(--green); background: rgba(255,255,255,.025); }
+.line.mod { border-left-color: var(--mag); }
+.line .ix { color: var(--dim); } .line .nm { color: #fff; } .line.mod .nm { color: var(--mag); }
+.line .rs { color: var(--dim); } .line .rs em { font-style: normal; color: var(--warn); }
+.total { font: 14px "JBM", monospace; margin-top: 8px; }
+.total .ok { color: var(--green); } .total .warn { color: var(--warn); }
+
+/* alarm meter */
+.meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 6px 0 4px; }
+.meter i { height: 12px; border: 1px solid #456; }
+.meter i.q { border-color: rgba(0,255,156,.6); } .meter i.a { border-color: rgba(255,204,51,.6); }
+.meter i.h { border-color: rgba(255,138,61,.6); } .meter i.l { border-color: rgba(255,64,64,.7); }
+.meter i.f { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 5px); }
+.meter i.q.f { color: var(--green); } .meter i.a.f { color: var(--warn); }
+.sub { font-size: 12px; color: var(--dim); letter-spacing: 2px; margin-top: 12px; }
+.levels { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.levels td { padding: 4px 6px; border-bottom: 1px solid #141c26; vertical-align: top; }
+.levels td:first-child { font-family: "Tektur", sans-serif; white-space: nowrap; }
+.levels td.n { font-family: "JBM", monospace; color: var(--dim); white-space: nowrap; }
+.tq { color: var(--green); } .ta { color: var(--warn); } .th { color: var(--hunt); } .tl { color: var(--danger); }
+
+.shots2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.foot { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font: 13px "JBM", monospace; color: var(--dim);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media screen and (max-width: 860px) {
+  .hero, .grid, .ex, .shots2 { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow div::after { display: none; }
+  .line { grid-template-columns: 22px 90px 1fr; font-size: 13px; }
+}
+
+/* одна страница A4 для PDF */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { width: 210mm; height: 297mm; overflow: hidden; }
+  body { font-size: 8.2pt; line-height: 1.33;
+    background:
+      linear-gradient(rgba(51,217,255,.045) 1px, transparent 1px) 0 0 / 100% 6mm,
+      linear-gradient(90deg, rgba(51,217,255,.045) 1px, transparent 1px) 0 0 / 6mm 100%,
+      var(--bg); }
+  .wrap { max-width: none; padding: 7mm 11mm 0; }
+  .kicker { font-size: 7pt; }
+  h1 { font-size: 32pt; margin: .5mm 0 1.5mm; }
+  .pitch { font-size: 12.5pt; margin-bottom: 2.5mm; padding: 1.5mm 0 1.5mm 3.5mm; }
+  .hero { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .btn { font-size: 8.5pt; padding: 1.6mm 3.5mm; }
+  .cta { gap: 2.5mm; margin-bottom: 1.5mm; }
+  .facts { font-size: 7pt; }
+  .shot figcaption { font-size: 6.5pt; padding: .8mm 2mm; }
+  h2 { font-size: 11pt; margin-bottom: 1.5mm; }
+  p { margin-bottom: 1.5mm; }
+  .grid { gap: 3mm; margin-top: 3mm; }
+  .card { padding: 2.6mm 3.5mm; }
+  li { margin-bottom: .8mm; }
+  ul, ol { padding-left: 4mm; }
+  .flow { gap: 2mm; margin-bottom: 2.5mm; }
+  .flow div { font-size: 7.8pt; padding: 1.6mm 2mm; }
+  .flow div::before { font-size: 7pt; }
+  .ex { gap: 4mm; }
+  .script, .total { font-size: 7.6pt; }
+  .line { grid-template-columns: 4mm 19mm 1fr; padding: 1mm 2mm; margin-bottom: .8mm; }
+  .levels { font-size: 7.8pt; margin-top: .5mm; }
+  .sub { font-size: 6.5pt; margin-top: 2mm; }
+  .levels td { padding: .6mm 1.2mm; }
+  .meter i { height: 2.6mm; }
+  .shots2 { display: none; }
+  .foot { margin-top: 2.5mm; font-size: 7pt; padding-top: 1.5mm; }
+  .screen-only { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="kicker">КИБЕРПАНК · ДЕКБИЛДЕР · РОГЛАЙТ</div>
+      <h1>NULL ROUTE</h1>
+      <p class="pitch">Ты пишешь эксплойт из карт, <b>а каждая строка шумит.</b></p>
+      <p>Хакер-одиночка взламывает сеть корпорации узел за узлом. Карты здесь не разыгрываются по одной: это строки кода. Из них игрок собирает скрипт и запускает его против защитных программ, ICE. Чем мощнее скрипт, тем громче он звучит в сети, и система отвечает всё жёстче.</p>
+      <div class="cta">
+        <a class="btn" href="https://zenovinav.github.io/null-route-page/play/">▶ Играть в браузере</a>
+        <a class="btn ghost screen-only" href="#how">Как устроен ход</a>
+        <a class="btn ghost screen-only" href="null-route-onepager.pdf">PDF</a>
+      </div>
+      <div class="facts"><span>Godot 4 · веб</span> <span>забег 15–20 мин</span> <span>24 карты</span> <span>5 ICE + босс</span></div>
+    </div>
+    <figure class="shot">
+      <img src="img/script.webp" width="1600" height="900" alt="Бой: скрипт из четырёх строк, превью показывает 28 урона и рост Тревоги с 0 до 5">
+      <figcaption>Скрипт «Если Тихо → Брутфорс → Удар → Пинг». Превью до запуска: 28 урона, Тревога 0 → 5, порог «Внимание».</figcaption>
+    </figure>
+  </header>
+
+  <section class="grid">
+
+    <div class="card g">
+      <h2>О чём игра</h2>
+      <p>Роглайт-декбилдер про взлом. Игрок прокладывает путь по карте сети из 12 шагов: серверы с охраной, тихие каналы, чёрный рынок, и в конце ядро с боссом ЧЁРНЫЙ ЛЁД. Целостность (здоровье) одна на весь забег, колода растёт от награды к награде.</p>
+      <p>Каждый забег генерируется заново, поэтому 30 минут игры складываются из двух-трёх разных забегов.</p>
+      <div class="sub mono">УРОВНИ ТРЕВОГИ</div>
+      <table class="levels">
+        <tr><td class="tq">Тихо</td><td class="n">0–3</td><td>+50 % кредитов за победу</td></tr>
+        <tr><td class="ta">Внимание</td><td class="n">4–6</td><td>все ICE +1 к атаке</td></tr>
+        <tr><td class="th">Охота</td><td class="n">7–9</td><td>в бой входит Трассировщик</td></tr>
+        <tr><td class="tl">Локдаун</td><td class="n">10</td><td>−3 Целостности каждый ход</td></tr>
+      </table>
+    </div>
+
+    <div class="card m">
+      <h2>Идея</h2>
+      <p>Два крючка, которые работают друг против друга:</p>
+      <ul>
+        <li><b>Порядок строк.</b> Скрипт исполняется сверху вниз. Модификаторы («Петля», «Если Тихо», «Эксплойт 0-day») меняют следующую строку, поэтому одни и те же карты в другом порядке дают совсем другой итог.</li>
+        <li><b>Тревога.</b> Каждая сработавшая строка добавляет Шум. Шкала Тревоги общая на весь забег: нашумел в одном бою, и следующий начнётся с более злой системой.</li>
+      </ul>
+    </div>
+
+    <div class="card wide" id="how">
+      <h2>Что делает игрок</h2>
+      <div class="flow">
+        <div><b>Выбирает узел</b> на карте сети: бой, отдых или рынок.</div>
+        <div><b>Пишет скрипт</b>: до 4 строк на 4 RAM из 5 Команд и 2 Модификаторов в руке.</div>
+        <div><b>Смотрит превью</b>: урон, Тревога, какой порог пересечёт запуск.</div>
+        <div><b>Запускает</b>: строки срабатывают по шагам, затем ICE отвечает по заранее показанному намерению.</div>
+      </div>
+      <div class="ex">
+        <div>
+          <div class="script">
+            <div class="line mod"><span class="ix">01</span><span class="nm">Если Тихо</span><span class="rs">Тревога 0 &lt; 4 → следующая строка ×2</span></div>
+            <div class="line"><span class="ix">02</span><span class="nm">Брутфорс</span><span class="rs">×2 · 20 урона · Тревога <em>+4</em></span></div>
+            <div class="line"><span class="ix">03</span><span class="nm">Удар</span><span class="rs">6 урона · Тревога <em>+1</em></span></div>
+            <div class="line"><span class="ix">04</span><span class="nm">Пинг</span><span class="rs">2 урона · без шума</span></div>
+          </div>
+          <div class="total">ИТОГ <span class="ok">28 урона</span> · Тревога 0 → <span class="warn">5 · ВНИМАНИЕ</span></div>
+          <div class="meter" aria-hidden="true"><i class="q f"></i><i class="q f"></i><i class="q f"></i><i class="a f"></i><i class="a f"></i><i class="a"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="l"></i></div>
+        </div>
+        <div>
+          <p>Щит Сторожа снят, у него осталось 6 HP из 24, но сеть уже настороже: все ICE бьют сильнее. Если поставить «Маскировку» (Тревога −2) вместо Удара, выйдет 22 урона и Тревога 2: система спокойна, победа даст +50 % кредитов, но Сторож переживёт ход с 12 HP и ударит в ответ.</p>
+          <p><b>Главный выбор каждого хода: тихо, но долго, или быстро, но громко.</b></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card w">
+      <h2>Чем выделяется</h2>
+      <ul>
+        <li><b>Скрипт вместо руки.</b> В Slay the Spire решаешь, какую карту сыграть. Здесь решаешь, в каком порядке выстроить строки, и видишь итог ещё до запуска.</li>
+        <li><b>Давление создаёт сам игрок.</b> Тревога — не таймер и не второе здоровье, а цена силы, которую игрок назначает себе сам.</li>
+        <li><b>Две колоды.</b> Команды (5 в руку) и мини-колода Модификаторов (ровно 2 в руку), поэтому в каждом ходе есть из чего строить комбо.</li>
+        <li><b>Стиль терминала:</b> неон на чёрном, иконки карт и ICE нарисованы кодом.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Почему интересно</h2>
+      <ul>
+        <li><b>Решение в каждом ходе.</b> Превью мгновенно пересчитывается, поэтому хочется переставить строки ещё раз и найти лучший порядок.</li>
+        <li><b>Шум одного боя давит на следующий.</b> После победы Тревога падает лишь вдвое, так забег становится цепочкой связанных решений.</li>
+        <li><b>Два живых стиля.</b> Тихий призрак копит бонусы, громкий взломщик добивает до эскалации, а «Перегрузка» бьёт тем сильнее, чем выше Тревога.</li>
+        <li><b>Баланс проверен ботами</b> на 100 забегах: умный бот выигрывает 44 %, бездумно громкий 12 %. Шуметь можно, но с умом.</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="shots2">
+    <figure class="shot">
+      <img src="img/map.webp" width="1600" height="900" loading="lazy" alt="Карта сети: 12 шагов от первого сервера до ядра">
+      <figcaption>Карта сети: путь вперёд по рёбрам, тип узла виден заранее.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/run.webp" width="1600" height="900" loading="lazy" alt="Исполнение скрипта по шагам: Брутфорс срабатывает дважды, Тревога пересекает порог">
+      <figcaption>Запуск по шагам: Брутфорс сработал дважды и снял Щит, Тревога пересекла «Внимание».</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/reward.webp" width="1600" height="900" loading="lazy" alt="Награда: выбор одной карты из трёх">
+      <figcaption>Награда: 1 карта из 3, Модификаторы — малиновые.</figcaption>
+    </figure>
+  </section>
+
+  <footer class="foot">
+    <span>NULL ROUTE · прототип для R&amp;D-отбора · Godot 4, GDScript, сделано с AI</span>
+    <span>играть: zenovinav.github.io/null-route-page/play</span>
+  </footer>
+
+</div>
+</body>
+</html>
