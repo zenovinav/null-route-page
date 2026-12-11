@@ -77,6 +77,22 @@ h1::after { content: ""; display: inline-block; width: .5em; height: .1em; margi
 .lvls span:nth-child(1) { color: var(--green); } .lvls span:nth-child(2) { color: var(--warn); }
 .lvls span:nth-child(3) { color: var(--hunt); } .lvls span:nth-child(4) { color: var(--danger); text-align: right; }
 
+/* картинки внизу плиток, выровнены по низу */
+.card { display: flex; flex-direction: column; }
+.viz { margin-top: auto; padding-top: 14px; }
+.slots { display: grid; gap: 4px; }
+.slots div { display: grid; grid-template-columns: 22px 1fr 22px; align-items: center; gap: 8px; height: 13px; font-size: 10px; }
+.slots span { color: var(--dim); }
+.slots b { color: inherit; height: 100%; border: 1px solid; border-left-width: 3px; background: color-mix(in srgb, currentColor 10%, transparent); }
+.slots .m { color: var(--mag); } .slots .c { color: var(--green); }
+.slots .m b { width: 55%; } .slots .c b { width: 85%; }
+.slots em { font-style: normal; color: var(--dim); text-align: right; }
+.paths { display: grid; gap: 8px; }
+.paths > div { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; }
+.paths span { font-size: 10px; letter-spacing: 1px; color: var(--cyan); }
+.paths .meter { margin: 0; }
+.meter i.h.f { color: var(--hunt); }
+
 .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
 .strip > * { min-width: 0; }
 
@@ -114,6 +130,12 @@ h1::after { content: ""; display: inline-block; width: .5em; height: .1em; margi
   .card .meta { font-size: 6.8pt; margin-bottom: 2mm; }
   .card p { font-size: 8.4pt; }
   .meter i { height: 2.6mm; }
+  .viz { padding-top: 3mm; }
+  .slots div { height: 2.8mm; font-size: 5.8pt; grid-template-columns: 4mm 1fr 4mm; gap: 1.5mm; }
+  .slots { gap: 1mm; }
+  .paths { gap: 1.6mm; }
+  .paths > div { grid-template-columns: 15mm 1fr; gap: 1.5mm; }
+  .paths span { font-size: 5.8pt; }
   .lvls { font-size: 5.8pt; }
   .strip { gap: 4mm; margin-top: 6mm; }
   .floor { height: 22mm; margin-top: 3mm; }
@@ -144,16 +166,28 @@ h1::after { content: ""; display: inline-block; width: .5em; height: .1em; margi
     <div class="card cmd hud">
       <h2>Скрипт из карт</h2>
       <p>Каждый ход собираешь скрипт из 4 строк и запускаешь его целиком. Порядок решает всё.</p>
+      <div class="viz slots" aria-hidden="true">
+        <div class="m"><span>01</span><b></b><em>↑↓</em></div>
+        <div class="c"><span>02</span><b></b><em>↑↓</em></div>
+        <div class="m"><span>03</span><b></b><em>↑↓</em></div>
+        <div class="c"><span>04</span><b></b><em>↑↓</em></div>
+      </div>
     </div>
     <div class="card mod hud">
       <h2>Тревога</h2>
       <p>Каждая команда повышает Тревогу сети. Она копится от боя к бою, и с ней растёт агрессия защиты.</p>
+      <div class="viz">
       <div class="meter" aria-hidden="true"><i class="q f"></i><i class="q f"></i><i class="q f"></i><i class="a f"></i><i class="a"></i><i class="a"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="l"></i></div>
       <div class="lvls"><span>ТИХО</span><span>ВНИМАНИЕ</span><span>ОХОТА</span><span>10</span></div>
+      </div>
     </div>
     <div class="card cy hud">
       <h2>Своя тактика</h2>
       <p>Выбирай свою тактику: действовать осторожно или идти напролом.</p>
+      <div class="viz paths" aria-hidden="true">
+        <div><span>ОСТОРОЖНО</span><div class="meter"><i class="q f"></i><i class="q f"></i><i class="q"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="l"></i></div></div>
+        <div><span>НАПРОЛОМ</span><div class="meter"><i class="q f"></i><i class="q f"></i><i class="q f"></i><i class="a f"></i><i class="a f"></i><i class="a f"></i><i class="h f"></i><i class="h f"></i><i class="h"></i><i class="l"></i></div></div>
+      </div>
     </div>
   </section>
 
